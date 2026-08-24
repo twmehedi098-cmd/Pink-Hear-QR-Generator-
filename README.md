@@ -1,1 +1,0 @@
-# Pink-Hear-QR-Generator-
