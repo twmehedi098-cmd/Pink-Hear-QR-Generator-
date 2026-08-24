@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Shaped QR Code Generator - Pretty QR</title>
+    <meta name="description" content="Generate beautiful heart-shaped QR codes online for free. Customize colors, add your URL, and download high quality heart QR codes for romantic occasions, weddings, and gifts.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e11d48;
+            --primary-hover: #be123c;
+            --primary-light: #ffe4e6;
+            --bg-main: #fff5f7;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #f1f5f9;
+            --card-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #ffe4e6;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #e11d48, #f43f5e);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem 1.5rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Section */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .generator-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #ffe4e6;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.25;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .input-url {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid #f1f5f9;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: border-color 0.2s;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .input-url:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .color-pickers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .color-picker-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.9rem;
+            border: 2px solid #f1f5f9;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .color-picker-box input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .color-picker-box input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        .color-picker-box input[type="color"]::-webkit-color-swatch {
+            border: none;
+            border-radius: 8px;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #e11d48, #f43f5e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+            margin-top: 0.5rem;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.45);
+        }
+
+        /* Preview Card */
+        .preview-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #ffe4e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+        }
+
+        .preview-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .qr-wrapper {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .qr-wrapper img {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn-download {
+            background: var(--text-dark);
+            color: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: #0f172a;
+        }
+
+        /* Info Sections */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-top: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #ffe4e6;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-accordion {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #ffe4e6;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #f1f5f9;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #ffe4e6;
+            padding: 3rem 2rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            max-width: 300px;
+        }
+
+        .footer-links-group h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .footer-links-group ul {
+            list-style: none;
+        }
+
+        .footer-links-group li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links-group a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links-group a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2.5rem auto 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">❤️</div>
+                <span>Pretty QR</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Templates</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="#">Templates</a>
+            <span>/</span>
+            <span style="color: var(--text-dark); font-weight: 600;">Heart QR Code</span>
+        </div>
+
+        <div class="main-grid">
+            <!-- Generator Controls -->
+            <div class="generator-card">
+                <h1 class="page-title">Heart Shape QR Code Generator</h1>
+                <p class="page-subtitle">Create custom heart-shaped QR codes instantly for free. Perfect for weddings, love notes, cards, and special gifts.</p>
+
+                <form action="/generate" method="POST" id="qr-form">
+                    <div class="form-group">
+                        <label class="form-label" for="url-input">Website URL or Text</label>
+                        <input type="text" id="url-input" name="url" class="input-url" placeholder="https://yourwebsite.com" value="{{ url }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Customize Colors</label>
+                        <div class="color-pickers">
+                            <div class="color-picker-box">
+                                <input type="color" id="fg_color" name="fg_color" value="{{ fg_color }}">
+                                <div>
+                                    <div style="font-size: 0.8rem; font-weight: 700;">Heart Color</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">QR Pattern</div>
+                                </div>
+                            </div>
+                            <div class="color-picker-box">
+                                <input type="color" id="bg_color" name="bg_color" value="{{ bg_color }}">
+                                <div>
+                                    <div style="font-size: 0.8rem; font-weight: 700;">Background</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Base Fill</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-generate">Generate Heart QR Code</button>
+                </form>
+            </div>
+
+            <!-- Preview Display -->
+            <div class="preview-card">
+                <div class="preview-badge">Live Preview</div>
+                <div class="qr-wrapper">
+                    {% if qr_image %}
+                        <img id="qr-image" src="data:image/png;base64,{{ qr_image }}" alt="Heart Shaped QR Code">
+                    {% endif %}
+                </div>
+                {% if qr_image %}
+                    <a id="download-btn" href="data:image/png;base64,{{ qr_image }}" download="heart-qr-code.png" class="btn-download">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download PNG
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <h2 class="section-title">Why Use Heart-Shaped QR Codes?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💌</div>
+                <div class="feature-title">Perfect for Romantic Gifts</div>
+                <div class="feature-desc">Add a personal and interactive touch to anniversary cards, Valentine's Day gifts, and love letters.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💒</div>
+                <div class="feature-title">Wedding Invitations</div>
+                <div class="feature-desc">Direct guests to your wedding website, RSVP form, or gift registry with stylish heart QR codes.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">100% Scannable</div>
+                <div class="feature-desc">Built using Level H Error Correction so smartphone cameras scan the heart QR code seamlessly.</div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-question">Are these heart QR codes free to use?</div>
+                <div class="faq-answer">Yes, all heart-shaped QR codes generated on Pretty QR are 100% free for both personal and commercial projects.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Will heart QR codes work on all smartphones?</div>
+                <div class="faq-answer">Yes! We utilize High Error Correction (Level H) to guarantee that any standard iOS or Android camera app can read the QR code.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I customize the color of my heart QR code?</div>
+                <div class="faq-answer">Absolutely. You can choose any custom foreground and background color combinations to match your event theme or brand.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <div class="logo-icon">❤️</div>
+                    <span>Pretty QR</span>
+                </a>
+                <p>Create stylish custom QR codes in unique shapes and designs for free.</p>
+            </div>
+            <div class="footer-links-group">
+                <h4>Templates</h4>
+                <ul>
+                    <li><a href="#">Heart QR Code</a></li>
+                    <li><a href="#">Circle QR Code</a></li>
+                    <li><a href="#">Star QR Code</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Pretty QR. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
